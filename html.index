@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Saya</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --card: #1e293b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, var(--bg), var(--bg-soft));
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 5rem 0 3rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      max-width: 650px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 1.2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .profile {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 3.2rem;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 3rem 0;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .skill-list span {
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      padding: 0.5rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .project {
+      padding: 1.2rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .project h3 { margin-bottom: 0.5rem; }
+    .project p { color: var(--muted); }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    input::placeholder, textarea::placeholder { color: #64748b; }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .hero, .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">Nama Anda</a>
+        <div class="nav-links">
+          <a href="#about">Tentang</a>
+          <a href="#skills">Keahlian</a>
+          <a href="#projects">Proyek</a>
+          <a href="#contact">Kontak</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero container">
+      <div>
+        <h1>Halo, saya <span style="color: var(--accent);">Nama Anda</span>.</h1>
+        <p>Saya seorang pengembang web yang suka membuat website modern, cepat, dan nyaman digunakan. Saya fokus pada desain yang sederhana namun efektif.</p>
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+          <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <div class="card profile">
+        <div class="avatar">NA</div>
+        <h3>Web Developer</h3>
+        <p style="color: var(--muted);">Frontend • UI/UX • Responsive Design</p>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2>Tentang Saya</h2>
+      <div class="card">
+        <p>Saya adalah pengembang web pemula yang senang belajar teknologi terbaru dan membangun solusi digital yang bermanfaat. Saya percaya desain yang bersih dan pengalaman pengguna yang baik sangat penting dalam setiap produk.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="container">
+      <h2>Keahlian</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Frontend</h3>
+          <div class="skill-list">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Bootstrap</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <div class="skill-list">
+            <span>VS Code</span>
+            <span>Git</span>
+            <span>Figma</span>
+            <span>Canva</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <h2>Proyek</h2>
+      <div class="grid">
+        <div class="project">
+          <h3>Landing Page</h3>
+          <p>Website promosi sederhana dengan desain modern dan responsif.</p>
+        </div>
+        <div class="project">
+          <h3>Dashboard</h3>
+          <p>Antarmuka dashboard yang rapi untuk menampilkan data dengan jelas.</p>
+        </div>
+        <div class="project">
+          <h3>Portfolio Pribadi</h3>
+          <p>Portofolio online yang menampilkan biodata, keahlian, dan karya.</p>
+        </div>
+        <div class="project">
+          <h3>Website Bisnis</h3>
+          <p>Website untuk bisnis kecil dengan fitur yang mudah digunakan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2>Kontak</h2>
+      <div class="card">
+        <p>Jika Anda ingin bekerja sama, silakan kirim pesan melalui form di bawah ini.</p>
+        <form>
+          <input type="text" placeholder="Nama Anda" />
+          <input type="email" placeholder="Email Anda" />
+          <textarea rows="5" placeholder="Pesan Anda"></textarea>
+          <button class="btn btn-primary" type="button">Kirim</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Portofolio Saya. Semua hak dilindungi.</div>
+  </footer>
+</body>
+</html>
